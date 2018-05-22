@@ -14,7 +14,7 @@ Dataset: US health data NHIS_2007_data.csv
     sd(vec)
   - read.csv(...) >>loading a CSV file to R
     Drag and drop to R to see the file path
-    NHIS<-read.csv("C:\Big_Data\NHIS_2007_data.csv"", header=T)
+    NHIS<-read.csv("C:\\Big_Data\\NHIS_2007_data.csv"", header=T)
     NHIS >>to see the data
     CTR+L to clear the screen
   - Setting up a working directory
