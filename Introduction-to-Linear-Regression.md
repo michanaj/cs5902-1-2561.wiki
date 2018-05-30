@@ -1,45 +1,16 @@
-# R Basics - Introduction of Linear Regression model (lm)
-1. Open RGui
-2. Create new script and rearange page
-3. Menu and shortcuts >>
-   Create new sript
-   Run line or selection /Ctr + R
-4. Load data set and try ->>
-   data() >>to see list of R public data sets
-   data(airquality) >>load aiquality datasets
-   names(airquality) >>see the variables of the datasets
-   ให้ comment ด้วย #[1] "Ozone" "Solar.R" "Wind" "Temp" "Month" "Day"
-5. Graphs and calculate some R analysis >>
-   plot(Ozone~Solar.R,data=airquality)
-   mean(airquality$Ozone) >>> NA there are missing data from this ariable
-   airquality$Ozone >>> NA there are missing data from this variable airquality
-   mean(airquality$Ozone, na.rm=T) >>>42.xxx
+# Simple Linear Regression - An example using R
+Reference: https://rpubs.com/FelipeRego/SimpleLinearRegression
 
-   click on the Windows look for Graphics Device to see the graph, data could be mean
-   
-   #calculation mean ozone concentration (na's removed)
-   mean.Ozone = mean(airquality$Ozone, na.rm=T)
+**Linear regression** is 
+* a type of supervised statistical learning approach that is useful for predicting a quantitative response Y. 
+* It can take the form of a single regression problem (where you use only a single predictor variable X) or a multiple regression (when more than one predictor is used in the model). 
+* It is one of the simplest and most straightforward approaches available and it is a starting point for more advanced modelling and predictive exercises.
 
-   abline(h=mean.Ozone) >>>draw a horizontal line of the graph
+This example will illustrate the application of a linear regression exercise using one single predictor (Simple Linear Regression).
 
-6. Regression
-   ให้ comment ด้วย #use lm command to fit a regression line through these data
+The dataset:
+* Prestige and comes from the car package library(car). 
+* The Prestige dataset is a data frame with 102 rows and 6 columns. Each row is an observation that relates to an occupation. The columns relate to predictors such as average years of education, percentage of women in the occupation, prestige of the occupation, etc.
 
-   model1=lm(Ozone~Solar.R,data=airquality) >>to calculate and fit the Regression model of the Ozone and Solar.R
-   model1 >>> to see the Call detail
-              list of Coefficients
-              Intercepts เส้นตัด Y Sorlar.R คือ Slope
-   abline(model1,col="red") >>>วาดเส้น model1
+Let’s load the required libraries and inspect the dataset:
 
-7. Regression Residuals Graphs
-plot(model1) >>>Waiting for something, then click on the graph
-Residuals vs Fitted >> show the rest of the graphs
-Residuals definition>>The difference between the observed value of the dependent variable (y) and the predicted value (ŷ) is called the residual (e). Each data point has one residual. Residual = Observed value - Predicted value. e = y - ŷ Both the sum and the mean of the residuals are equal to zero.
-Nex plots are not that important
--Normal Q-Q >>Residuals distributions, deviation above the line, the distribution is a little bit above the line but OK
--Scale location
--Residules vs Leverage
-termplot(model1)>>draw a corellation graph
-Regression model summary
-summary(model1) >>> stat info for the regression model
-กิจกรรม Go through each one, research and try to explain each one and the above residuals graphs
