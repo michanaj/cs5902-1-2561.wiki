@@ -227,30 +227,38 @@ The transformation of the income variable into a new variable called income_tran
     mod2 = lm(income_transf ~ education.c, data = newdata)
     summary(mod2)
 
-   ## 
-   ## Call:
-   ## lm(formula = income_transf ~ education.c, data = newdata)
-   ## 
-   ## Residuals:
-   ##     Min      1Q  Median      3Q     Max 
-   ## -4.0410 -0.6146  0.0123  0.8209  4.1006 
-   ## 
-   ## Coefficients:
-   ##             Estimate Std. Error t value Pr(>|t|)    
-   ## (Intercept)  9.83702    0.12131  81.088  < 2e-16 ***
-   ## education.c  0.31676    0.04468   7.089 1.94e-10 ***
-   ## ---
-   ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-   ## 
-   ## Residual standard error: 1.225 on 100 degrees of freedom
-   ## Multiple R-squared:  0.3345, Adjusted R-squared:  0.3278 
-   ## F-statistic: 50.26 on 1 and 100 DF,  p-value: 1.945e-10
+    ## 
+    ## Call:
+    ## lm(formula = income_transf ~ education.c, data = newdata)
+    ## 
+    ## Residuals:
+    ##     Min      1Q  Median      3Q     Max 
+    ## -4.0410 -0.6146  0.0123  0.8209  4.1006 
+    ## 
+    ## Coefficients:
+    ##             Estimate Std. Error t value Pr(>|t|)    
+    ## (Intercept)  9.83702    0.12131  81.088  < 2e-16 ***
+    ## education.c  0.31676    0.04468   7.089 1.94e-10 ***
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## Residual standard error: 1.225 on 100 degrees of freedom
+    ## Multiple R-squared:  0.3345, Adjusted R-squared:  0.3278 
+    ## F-statistic: 50.26 on 1 and 100 DF,  p-value: 1.945e-10
 
-   qplot(income_transf, data = newdata, geom="histogram", binwidth=0.5) +
-     labs(title = "Historgram of Average Income Transformed by Box-Cox") +
-     labs(x ="Average Income") +
-     labs(y = "Frequency") +
-     geom_vline(xintercept = mean(newdata$income_transf), show_guide=TRUE, color="red", labels="Average") +
-     geom_vline(xintercept = median(newdata$income_transf), show_guide=TRUE, color="blue", labels="Median")
+    qplot(income_transf, data = newdata, geom="histogram", binwidth=0.5) +
+      labs(title = "Historgram of Average Income Transformed by Box-Cox") +
+      labs(x ="Average Income") +
+      labs(y = "Frequency") +
+      geom_vline(xintercept = mean(newdata$income_transf), show_guide=TRUE, color="red", labels="Average") +
+      geom_vline(xintercept = median(newdata$income_transf), show_guide=TRUE, color="blue", labels="Median")
 
 ![](https://github.com/michanaj/cs5902-1-2561/blob/master/graph7.png?raw=true)
+
+    plot(mod2, pch=16, which=1)
+
+![](https://github.com/michanaj/cs5902-1-2561/blob/master/graph8.png?raw=true)
+
+From the output above, we can see that the box-cox transformation had an almost unnoticeable improvement in the model results. We had minimal improvement in the R-squared values. The graphs show how the box-cox transformation on the income variable ‘reshapes’ the data and gives it a more nomally distributed look. Note also how the second model’s residual plot still indicates the presence of points (some new ones) far away from the horizontal line.
+
+These findings help sediment the belief that a non-linear model is more appropriate for this dataset.
