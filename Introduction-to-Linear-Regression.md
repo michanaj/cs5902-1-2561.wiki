@@ -201,3 +201,56 @@ After running the box-cox transformation, we identify the optimal lambda value i
     newdata = cbind(newdata, newdata$income^optimal_lambda)
     names(newdata)[3] = "income_transf"
     head(newdata,5)
+
+    ##                     education income income_transf
+    ## gov.administrators      13.11  12351      11.87376
+    ## general.managers        12.26  25879      14.41969
+    ## accountants             12.77   9271      11.01214
+    ## purchasing.officers     11.42   8865      10.88339
+    ## chemists                14.62   8403      10.73148
+
+    summary(newdata)
+
+    ##    education          income      income_transf   
+    ##  Min.   : 6.380   Min.   :  611   Min.   : 5.391  
+    ##  1st Qu.: 8.445   1st Qu.: 4106   1st Qu.: 8.891  
+    ##  Median :10.540   Median : 5930   Median : 9.793  
+    ##  Mean   :10.738   Mean   : 6798   Mean   : 9.837  
+    ##  3rd Qu.:12.648   3rd Qu.: 8187   3rd Qu.:10.658  
+    ##  Max.   :15.970   Max.   :25879   Max.   :14.420
+
+The transformation of the income variable into a new variable called income_transf is done. What we can do now is re-run the model but with the response variable being income_trans:
+
+    # fit a linear model on the income_transf data and run a summary of its results.
+    set.seed(2)
+    education.c = scale(newdata$education, center=TRUE, scale=FALSE)
+    mod2 = lm(income_transf ~ education.c, data = newdata)
+    summary(mod2)
+
+   ## 
+   ## Call:
+   ## lm(formula = income_transf ~ education.c, data = newdata)
+   ## 
+   ## Residuals:
+   ##     Min      1Q  Median      3Q     Max 
+   ## -4.0410 -0.6146  0.0123  0.8209  4.1006 
+   ## 
+   ## Coefficients:
+   ##             Estimate Std. Error t value Pr(>|t|)    
+   ## (Intercept)  9.83702    0.12131  81.088  < 2e-16 ***
+   ## education.c  0.31676    0.04468   7.089 1.94e-10 ***
+   ## ---
+   ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+   ## 
+   ## Residual standard error: 1.225 on 100 degrees of freedom
+   ## Multiple R-squared:  0.3345, Adjusted R-squared:  0.3278 
+   ## F-statistic: 50.26 on 1 and 100 DF,  p-value: 1.945e-10
+
+   qplot(income_transf, data = newdata, geom="histogram", binwidth=0.5) +
+     labs(title = "Historgram of Average Income Transformed by Box-Cox") +
+     labs(x ="Average Income") +
+     labs(y = "Frequency") +
+     geom_vline(xintercept = mean(newdata$income_transf), show_guide=TRUE, color="red", labels="Average") +
+     geom_vline(xintercept = median(newdata$income_transf), show_guide=TRUE, color="blue", labels="Median")
+
+![](https://github.com/michanaj/cs5902-1-2561/blob/master/graph7.png?raw=true)
