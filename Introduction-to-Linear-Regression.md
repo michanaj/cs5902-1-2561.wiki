@@ -15,8 +15,7 @@ This example will illustrate the application of a linear regression exercise usi
 Let’s load the required libraries and inspect the dataset:
 
     # load the package that contains the full dataset and the data viz package.
-library(car)
-
+    library(car)
     library(ggplot2) # for some nice looking graphs!
     library(MASS) # Another library for our box-cox transform down the end.
     
