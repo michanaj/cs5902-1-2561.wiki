@@ -118,3 +118,36 @@ _Income=B0+B1∗Education_
 The model will estimate the value of the intercept (B0) and the slope (B1). In our case, the intercept is the expected income value for the average number of years of education and the slope is the average increase in income associated with a one-unit increase in years of education. We want our model to fit a line across the observed relationship in a way that the line created is as close as possible to all data points.
 
 Let’s use R lm function. The lm function is used to fit linear models. For more details, see: https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html. Here we are using Least Squares approach.
+
+    # fit a linear model and run a summary of its results.
+    set.seed(1)
+    education.c = scale(newdata$education, center=TRUE, scale=FALSE)
+    mod = lm(income ~ education.c, data = newdata)
+    summary(mod)
+
+    ## 
+    ## Call:
+    ## lm(formula = income ~ education.c, data = newdata)
+    ## 
+    ## Residuals:
+    ##     Min      1Q  Median      3Q     Max 
+    ## -5493.2 -2433.8   -41.9  1491.5 17713.1 
+    ## 
+    ## Coefficients:
+    ##             Estimate Std. Error t value Pr(>|t|)    
+    ## (Intercept)   6797.9      344.9  19.709  < 2e-16 ***
+    ## education.c    898.8      127.0   7.075 2.08e-10 ***
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## Residual standard error: 3483 on 100 degrees of freedom
+    ## Multiple R-squared:  0.3336, Adjusted R-squared:  0.3269 
+    ## F-statistic: 50.06 on 1 and 100 DF,  p-value: 2.079e-10
+
+Let’s examine how the fitted line looks like in the scatterplot:
+    # visualize the model results.
+    qplot(education.c, income, data = newdata, main = "Relationship between Income and Education") +
+      stat_smooth(method="lm", col="red") +
+      scale_y_continuous(breaks = c(1000, 2000, 4000, 6000, 8000, 10000, 12000, 14000, 16000, 18000, 20000, 25000), minor_breaks = NULL)
+
+![](https://github.com/michanaj/cs5902-1-2561/blob/master/graph4.png?raw=true)
