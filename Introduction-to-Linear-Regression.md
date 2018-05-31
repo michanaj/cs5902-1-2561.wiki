@@ -80,3 +80,4 @@ Now that we have our example subset, let’s have a look at how each variable is
       geom_vline(xintercept = mean(newdata$education), show_guide=TRUE, color="red", labels="Average") +
       geom_vline(xintercept = median(newdata$education), show_guide=TRUE, color="blue", labels="Median")
 
+![](cs5902-1-2561/graph1.png)
