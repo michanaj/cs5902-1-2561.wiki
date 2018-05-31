@@ -145,9 +145,59 @@ Let’s use R lm function. The lm function is used to fit linear models. For mor
     ## F-statistic: 50.06 on 1 and 100 DF,  p-value: 2.079e-10
 
 Let’s examine how the fitted line looks like in the scatterplot:
+    
     # visualize the model results.
     qplot(education.c, income, data = newdata, main = "Relationship between Income and Education") +
       stat_smooth(method="lm", col="red") +
-      scale_y_continuous(breaks = c(1000, 2000, 4000, 6000, 8000, 10000, 12000, 14000, 16000, 18000, 20000, 25000), minor_breaks = NULL)
+      scale_y_continuous(breaks = c(1000, 2000, 4000, 6000, 8000, 10000, 12000, 14000, 16000, 18000, 20000, 25000), 
+      minor_breaks = NULL)
 
 ![](https://github.com/michanaj/cs5902-1-2561/blob/master/graph4.png?raw=true)
+
+The result of the model and the graph with the fitted line is shown above.
+
+Before we discuss the model output, note we created a new variable called education.c. This new variable centers the value of the variable education on its mean. This transformation was applied on the education variable so we could have a meaningful interpretation of its intercept estimate. Centering allows us to say that the estimated income when we consider the average number of years of education across the dataset is $6,798.
+
+Had we not centered Education, we would have gotten a negative intercept estimate from the model and we would have ended up with a nonsensical intercept meaning (essentially saying that for a zero years of education, income is estimated to be negative - or the same as saying that no education means you owe money!)
+
+From the model output and the scatterplot we can make some interesting observations:
+
+* Visually the scatterplot indicates the relationship between income and education does not follow a straight line. While this visual inspection alone is not a sufficient indication of non-linearity, this may suggest the relationship is in fact non-linear. Observe that our fitted line does not seem to follow pattern observed across all points.
+
+* While we can see a significant p-value (very close to zero), the model generated does not yield a strong R2.R2 (or coefficient of determination) is a measure that indicates the proportional variance of income explained by education. The closer the number is to 1, the better the model explains the variance shown. In our model results, the R2 we get is 0.33, a pretty low score. This suggests the linear model we just fit in the data is explaining a mere 33% of the variance observed in the data.
+
+* Another interesting point from the model output is the residual standard error which measures the average amount of income that will deviate from the true regression line for any given point. In our example, any prediction of income on the basis of education will be off by an average of ,483! A fairly large number.
+
+* Given that the Residual standard error for income is 483 and the mean income value is 798, we can assume that the average percentage error for any given point is more than 51%! Again, a pretty large error rate.
+
+To throw some further evidence supporting the lack of model fit, let’s plot the residuals against the predicted values:
+
+    # visualize residuals and fitted values.
+    plot(mod, pch=16, which=1)
+
+![](https://github.com/michanaj/cs5902-1-2561/blob/master/graph5.png?raw=true)
+
+The graph above shows the model residuals (which is the average amount that the response will deviate from the true regression line) plotted against the fitted values (the model’s predicted value of income).
+
+Ideally, when the model fits the data well, the residuals would be randomly scattered around the horizontal line. In our case here, there is strong evidence a non-linear pattern is present in the relationship. Also, there are points standing far away from the horizontal line. This could indicate the presence of outliers (note how the points for general managers, physicians and lawyers are way out there!).
+
+Next steps from here would include some transformation procedure of the variables. We could try transforming all variables by some sort of rule such as log or square root, etc. To avoid going through endless attempts to find an appropriate transformation to apply in the data, we’re going to transform only our response variable income using a procedure called Box-Cox power transformation.
+
+Because we are fitting a linear model and our response variable is not really normally distributed, Box-Cox here can lend us a helping hand. Box-Cox is a procedure that identifies an appropriate exponent (called here lambda) to transform a variable into a normal shape. The lambda value indicates the power to which the variable should be raised.
+
+Below is the plot results for the box-plot transform on the first model created **mod**:
+
+     # Run the box-cox transform on the model results and pin point the optimal lambda value.
+     trans = boxcox(mod)
+
+![](https://github.com/michanaj/cs5902-1-2561/blob/master/graph6.png?raw=true)
+
+    trans_df = as.data.frame(trans)
+    optimal_lambda = trans_df[which.max(trans$y),1]
+
+After running the box-cox transformation, we identify the optimal lambda value in which we can raise our income variable. Let’s now add a new column variable in our data subset and call it **income_transf**. This variable will take the value of the optimal lambda and use it to power the existing values from the original income variable values:
+
+    # Create a new calculated variable based on the optimal lambda value and inspect the new dataframe.
+    newdata = cbind(newdata, newdata$income^optimal_lambda)
+    names(newdata)[3] = "income_transf"
+    head(newdata,5)
