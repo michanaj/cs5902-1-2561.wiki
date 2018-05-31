@@ -16,6 +16,7 @@ Let’s load the required libraries and inspect the dataset:
 
     #Install packages
     install.packages("car")
+    install.packages("carData")
     install.packages("ggplot2")
 
     # load the package that contains the full dataset and the data viz package.
