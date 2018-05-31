@@ -80,4 +80,41 @@ Now that we have our example subset, let’s have a look at how each variable is
       geom_vline(xintercept = mean(newdata$education), show_guide=TRUE, color="red", labels="Average") +
       geom_vline(xintercept = median(newdata$education), show_guide=TRUE, color="blue", labels="Median")
 
-![](cs5902-1-2561/graph1.png)
+![](https://github.com/michanaj/cs5902-1-2561/blob/master/graph1.png?raw=true)
+
+The histogram above allows us to see the pattern in the distribution of average years of education in the dataset. The blue vertical line shows the median value and the red line the average value.
+
+Let’s now plot the histogram of Income:
+    # Histogram of Income
+    qplot(income, data = newdata, geom="histogram", binwidth=1000) +
+      labs(title = "Historgram of Average Income") +
+      labs(x ="Average Income") +
+      labs(y = "Frequency") +
+      scale_y_continuous(breaks = c(1:20), minor_breaks = NULL) +
+      scale_x_continuous(breaks = c(0, 2000, 4000, 6000, 8000, 10000, 12000, 14000, 16000, 18000, 20000, 22000, 24000, 26000), minor_breaks = NULL) +
+      geom_vline(xintercept = mean(newdata$income), show_guide=TRUE, color="red", labels="Average") +
+      geom_vline(xintercept = median(newdata$income), show_guide=TRUE, color="blue", labels="Median")
+
+![](https://github.com/michanaj/cs5902-1-2561/blob/master/graph2.png?raw=true)
+
+The histogram above shows the pattern in the distribution of average income. The blue vertical line shows the median value and the red line the average value.
+
+Finally, let’s draw a scatterplot of both variables to see their relationship:
+    # Create a plot of the subset data.
+    qplot(education, income, data = newdata, main = "Relationship between Income and Education") +
+      scale_y_continuous(breaks = c(1000, 2000, 4000, 6000, 8000, 10000, 12000, 14000, 16000, 18000, 20000, 25000), minor_breaks = NULL) +
+      scale_x_continuous(breaks = c(6:16), minor_breaks = NULL)
+
+![](https://github.com/michanaj/cs5902-1-2561/blob/master/graph3.png?raw=true)
+
+Each point in the graph represents a profession. Observe how income changes as years of education increases.
+
+To keep within the scope of this example, we’ll fit a linear regression and see how well this model fits the observed data. We want to estimate the relationship and fit a line that explains this relationship.
+
+In the most simplistic form, for our simple linear regression example, the equation we want to solve is:
+
+_Income=B0+B1∗Education_
+
+The model will estimate the value of the intercept (B0) and the slope (B1). In our case, the intercept is the expected income value for the average number of years of education and the slope is the average increase in income associated with a one-unit increase in years of education. We want our model to fit a line across the observed relationship in a way that the line created is as close as possible to all data points.
+
+Let’s use R lm function. The lm function is used to fit linear models. For more details, see: https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html. Here we are using Least Squares approach.
